@@ -386,6 +386,17 @@ html[data-wide] .grid-2{grid-template-columns:360px 1fr;align-items:start}
               <button class="chip" data-txt="PLAYER 1 READY&#10;HIGH SCORE  99,400 PTS">🕹️ 아케이드</button>
             </div>
           </div>
+          <div class="field">
+            <div class="label"><span>🚨 전광판 오류 밈 프리셋</span><span class="sub">클릭해 바로 테스트</span></div>
+            <div class="chips" id="memeChips">
+              <button class="chip" data-txt="수유역에서 내리냐? ㅉㅉㅉㅉㅉ&#10;내리실 문: 엘른짖">😈 갑분반말</button>
+              <button class="chip" data-txt="이번 역은 블루스크린, 블루스크린역입니다&#10;내리실 문은 내리실 곰입니다">💻 블루스크린·내리실 곰</button>
+              <button class="chip" data-txt="당고개행 열차&#10;다다다다다다다다다다다다다">🗣️ 당고개 다다다</button>
+              <button class="chip" data-txt="안드로메다행 열차 곧 도착&#10;우리 열차 어디로 가는지 몰?루">🚀 안드로메다행</button>
+              <button class="chip" data-txt="이번 역: 걋Ø메교 · 굳작, 현향샐&#10;This stop: Pyakngglkj">👾 외계어 오류</button>
+              <button class="chip" data-txt="우리 열차, 알약에서 실시간 감시 중&#10;좀비는 10마리 타고 있습니다">🧟 좀비 10마리</button>
+            </div>
+          </div>
         </div>
 
         <div class="card">
@@ -844,7 +855,7 @@ html[data-wide] .grid-2{grid-template-columns:360px 1fr;align-items:start}
   $('#txtInput').addEventListener('input', e=>{
     state.text = e.target.value; localStorage.setItem('fa.text', state.text); renderStage();
   });
-  $$('#sampleChips .chip').forEach(b=>b.addEventListener('click', ()=>{
+  $$('#sampleChips .chip, #memeChips .chip').forEach(b=>b.addEventListener('click', ()=>{
     state.text = b.dataset.txt; localStorage.setItem('fa.text', state.text); syncControls(); renderStage();
   }));
   $$('#sizePresets .chip').forEach(b=>b.addEventListener('click', ()=>{
