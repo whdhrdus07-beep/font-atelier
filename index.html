@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>폰트 아틀리에 · 전광판체·테마 프리뷰 스튜디오</title>
+<meta name="description" content="로컬 폰트(.otf/.ttf/.woff2)를 브라우저에만 올려 지하철 전광판·버스 BIT·스코어보드·네온사인·포스터 테마로 미리 써 보고 PNG로 저장하는 김경환 님 전용 폰트 아틀리에.">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312161E'/%3E%3Crect x='10' y='16' width='44' height='32' rx='6' fill='%2307090D' stroke='%23FF9D2E' stroke-width='2.5'/%3E%3Ccircle cx='22' cy='28' r='2.6' fill='%23FF9D2E'/%3E%3Ccircle cx='29' cy='28' r='2.6' fill='%23FF9D2E'/%3E%3Ccircle cx='36' cy='28' r='2.6' fill='%23FF9D2E'/%3E%3Ccircle cx='22' cy='35' r='2.6' fill='%23FF9D2E'/%3E%3Ccircle cx='29' cy='35' r='2.6' fill='%2338F27A'/%3E%3Ccircle cx='42' cy='35' r='2.6' fill='%23FF9D2E'/%3E%3C/svg%3E">
+<script>
+  (function(){
+    try{
+      var t = localStorage.getItem('fa.theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      if(innerWidth >= 860) document.documentElement.setAttribute('data-wide','');
+    }catch(e){}
+  })();
+</script>
+<style>
+:root{
+  --bg:#0E1116;
+  --bg-2:#151A23;
+  --card:#161B24;
+  --card-2:#1C222E;
+  --text:#F3F5F9;
+  --text-2:#B8C2D1;
+  --muted:#7E899B;
+  --line:#273040;
+  --line-soft:#202735;
+  --accent:#FF9D2E;
+  --accent-2:#FF7B1C;
+  --accent-soft:rgba(255,157,46,.14);
+  --green:#38F27A;
+  --green-soft:rgba(56,242,122,.14);
+  --blue:#5CC8FF;
+  --red:#FF5A5A;
+  --shadow:0 1px 0 rgba(255,255,255,.03), 0 14px 32px -20px rgba(0,0,0,.85);
+  --radius:16px;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --safe:env(safe-area-inset-bottom,0px);
+  --preview-font:var(--sans);
+}
+html[data-theme="light"]{
+  --bg:#F5F3EE;
+  --bg-2:#EAE6DD;
+  --card:#FFFFFF;
+  --card-2:#FAF8F4;
+  --text:#1B1E24;
+  --text-2:#4B5260;
+  --muted:#7A818E;
+  --line:#DED8CC;
+  --line-soft:#ECE7DD;
+  --accent:#E67612;
+  --accent-2:#C95E06;
+  --accent-soft:rgba(230,118,18,.12);
+  --green:#169B49;
+  --green-soft:rgba(22,155,73,.12);
+  --blue:#0A84C6;
+  --red:#D63B3B;
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 12px 26px -18px rgba(30,30,30,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(780px 460px at 88% -8%, var(--accent-soft), transparent 60%),
+    radial-gradient(640px 420px at -8% 12%, var(--green-soft), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:14.5px;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  padding-bottom:calc(36px + var(--safe));
+}
+a{color:var(--accent);text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+p{margin:0}
+.wrap{position:relative;z-index:1;max-width:740px;margin:0 auto;padding:0 16px}
+html[data-wide] .wrap{max-width:1180px;padding:0 28px}
+
+/* ---------- 패밀리 바 ---------- */
+.famwrap{position:relative;z-index:2;padding:14px 0 2px}
+.famrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.famrow .ft{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-right:2px}
+.famrow a{
+  display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  color:var(--text-2);font-size:11.5px;font-weight:650;text-decoration:none;white-space:nowrap;
+  transition:color .16s,border-color .16s,background .16s,transform .16s;
+}
+.famrow a:hover{color:var(--text);border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+.famrow a.on{color:#111;border-color:transparent;background:linear-gradient(150deg,var(--accent),var(--accent-2));font-weight:800}
+.famrow a .e{font-size:12px;line-height:1}
+
+/* ---------- 헤더 ---------- */
+.top{position:sticky;top:0;z-index:30;padding:12px 0 10px;
+  background:linear-gradient(180deg,var(--bg) 65%,color-mix(in srgb,var(--bg) 75%,transparent) 90%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.top-in{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;
+  background:linear-gradient(150deg,var(--accent-soft),var(--card));border:1px solid var(--line);font-size:18px}
+.brand .t1{font-size:18px;font-weight:800;line-height:1.15}
+.brand .t2{font-size:11px;color:var(--muted)}
+.acts{margin-left:auto;display:flex;gap:7px;align-items:center}
+.pill-status{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:650;color:var(--text-2);
+  max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pill-status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.pill-status.empty .dot{background:var(--accent)}
+.iconbtn{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.iconbtn:hover{transform:translateY(-1px);border-color:var(--accent)}
+
+/* ---------- 탭 ---------- */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--text-2);
+  font-size:12.5px;font-weight:700;white-space:nowrap;transition:all .15s;
+}
+.tab:hover{border-color:var(--accent);color:var(--text)}
+.tab.on{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+
+/* ---------- 공통 카드 ---------- */
+.panel{display:none;padding-top:10px}
+.panel.on{display:block}
+.grid-2{display:grid;grid-template-columns:1fr;gap:14px}
+html[data-wide] .grid-2{grid-template-columns:360px 1fr;align-items:start}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px;box-shadow:var(--shadow);
+}
+.card + .card{margin-top:12px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-h h2{font-size:15px}
+.sec-h .sub{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+
+/* ---------- 컨트롤 ---------- */
+.field{margin-bottom:11px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:var(--text-2);margin-bottom:5px}
+.label .val{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.ta{
+  width:100%;min-height:76px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card-2);resize:vertical;font-size:13.5px;line-height:1.5;
+}
+.ta:focus,.inp:focus,.sel:focus{outline:none;border-color:var(--accent)}
+.inp,.sel{
+  width:100%;height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);font-size:13px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);
+  font-size:11.5px;font-weight:650;color:var(--text-2);transition:all .14s;
+}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.on{background:var(--accent);color:#111;border-color:transparent;font-weight:800}
+.chip.mult{border-style:dashed}
+.chip.mult.on{border-style:solid}
+
+.colors{display:flex;gap:7px;flex-wrap:wrap}
+.cbtn{
+  width:26px;height:26px;border-radius:9px;border:2px solid transparent;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.cbtn.on{border-color:#fff;transform:scale(1.08)}
+.range{width:100%;accent-color:var(--accent)}
+.toggles{display:flex;flex-wrap:wrap;gap:7px}
+.tgl{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card-2);font-size:12px;font-weight:650;color:var(--text-2);
+}
+.tgl.on{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;
+  border-radius:11px;font-size:12.5px;font-weight:750;border:1px solid var(--line);background:var(--card-2);
+  transition:transform .14s,border-color .14s,background .14s;
+}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.pri{background:linear-gradient(150deg,var(--accent),var(--accent-2));color:#111;border-color:transparent}
+.btn.sm{height:30px;padding:0 10px;font-size:11.5px;border-radius:9px}
+
+/* ---------- 테마 프리뷰 스테이지 ---------- */
+.stage-wrap{display:flex;flex-direction:column;gap:12px}
+.theme-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.stage{
+  position:relative;border-radius:20px;overflow:hidden;border:1px solid #2A3242;
+  background:#07090D;min-height:280px;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 24px 50px -28px rgba(0,0,0,.95);
+}
+.stage.has-grid::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background-image:radial-gradient(rgba(0,0,0,.46) 1px, transparent 1px);
+  background-size:4px 4px;
+}
+.stage-inner{position:relative;z-index:2;padding:24px}
+.led-text{
+  font-family:var(--preview-font);
+  word-break:keep-all;overflow-wrap:break-word;white-space:pre-wrap;
+  font-synthesis:weight;
+}
+
+/* 테마별 프레임 */
+.th-subway{background:linear-gradient(180deg,#181C22,#0E1116);border:6px solid #272E3A}
+.th-subway .sb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 18px;background:#1C222B;border-bottom:2px solid #2D3646;font-size:12px;color:#CBD5E1;
+}
+.th-subway .line-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  background:#00A84D;color:#fff;font-weight:800;font-size:11.5px;
+}
+.th-subway .led-box{
+  margin:16px;padding:24px 20px;border-radius:12px;background:#050608;
+  border:2px solid #1E2530;box-shadow:inset 0 0 28px rgba(0,0,0,.9);min-height:170px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.th-subway .sb-foot{
+  display:flex;justify-content:space-between;padding:0 18px 12px;font-family:var(--mono);font-size:11px;color:#7C889B;
+}
+
+.th-bus{background:#0E151B;border:5px solid #22303D}
+.th-bus .bus-top{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 16px;
+  background:#122536;border-bottom:1px solid #24405A;font-size:12px;color:#93C5FD;
+}
+.th-bus .bus-no{background:#2563EB;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-family:var(--mono)}
+.th-bus .led-box{
+  margin:14px;padding:22px 18px;border-radius:10px;background:#04070A;border:1px solid #18293A;min-height:170px;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+.th-bus .bus-sub{font-family:var(--mono);font-size:11.5px;color:#38F27A;opacity:.85}
+
+.th-stadium{background:radial-gradient(circle at 50% 0%,#1E2638,#090C12 72%);border:6px solid #2E3748}
+.th-stadium .std-top{
+  display:flex;justify-content:space-between;align-items:center;padding:10px 18px;
+  background:#121722;border-bottom:1px solid #2A3244;font-family:var(--mono);font-size:11.5px;color:#94A3B8;
+}
+.th-stadium .score{display:flex;gap:12px;color:#FFE14D;font-weight:800}
+.th-stadium .led-box{
+  margin:16px;padding:26px 20px;border-radius:12px;background:#05070B;border:2px solid #222B3B;min-height:175px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+
+.th-neon{background:linear-gradient(160deg,#1A1412,#09090B);border:4px solid #322720}
+.th-neon .led-box{
+  margin:18px;padding:30px 22px;border-radius:14px;background:rgba(8,8,10,.88);
+  border:1.5px solid rgba(255,157,46,.32);min-height:200px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
+}
+.th-neon .neon-tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+
+.th-poster{background:linear-gradient(145deg,#111318,#08090C);border:1px solid #2A303C}
+.th-poster .led-box{
+  padding:34px 26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+}
+.th-poster .p-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:#7E899B}
+
+.th-arcade{background:#040A06;border:6px solid #1B2E22}
+.th-arcade .arc-top{
+  display:flex;justify-content:space-between;padding:9px 16px;border-bottom:1px dashed #1D4D2E;
+  font-family:var(--mono);font-size:11px;color:#38F27A;
+}
+.th-arcade .led-box{
+  padding:28px 20px;min-height:185px;display:flex;align-items:center;justify-content:center;text-align:center;
+}
+
+/* ---------- 드롭존 / 폰트 서랍 ---------- */
+.dropzone{
+  border:2px dashed var(--line);border-radius:16px;padding:22px 16px;text-align:center;
+  background:var(--card-2);transition:border-color .15s,background .15s;cursor:pointer;
+}
+.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+.font-list{display:grid;gap:8px;margin-top:12px}
+.font-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);
+}
+.font-item.on{border-color:var(--accent);background:var(--accent-soft)}
+.font-item .fn{font-weight:750;font-size:13.5px}
+.font-item .fm{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ---------- 자모 검수 ---------- */
+.glyph-stage{
+  padding:20px;border-radius:16px;background:#06080B;border:1px solid #242C3A;
+  color:#FF9D2E;font-family:var(--preview-font);line-height:1.55;
+}
+.glyph-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gcell{
+  min-width:38px;height:38px;padding:0 6px;display:grid;place-items:center;
+  border-radius:8px;background:#0E131B;border:1px solid #1E2736;font-size:24px;
+}
+
+/* ---------- 푸터 ---------- */
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.fnav span{font-family:var(--mono);font-size:10px;letter-spacing:.12em}
+.fnav a{color:var(--text-2);text-decoration:none}
+.fnav a:hover{color:var(--accent)}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + var(--safe));transform:translateX(-50%) translateY(16px);
+  background:var(--text);color:var(--bg);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:750;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:80;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="wrap famwrap">
+  <nav class="famrow" aria-label="패밀리 사이트">
+    <span class="ft">FAMILY</span>
+    <a href="https://whdhrdus07-beep.github.io/free-hub/"><span class="e">🎁</span>무료 허브</a>
+    <a href="https://whdhrdus07-beep.github.io/buildit-hub/"><span class="e">🗺️</span>빌드잇 허브</a>
+    <a href="https://whdhrdus07-beep.github.io/cut-atelier/"><span class="e">🎬</span>컷 아틀리에</a>
+    <a href="https://whdhrdus07-beep.github.io/ai-atelier/"><span class="e">🧠</span>AI 아틀리에</a>
+    <a href="https://whdhrdus07-beep.github.io/beauty-atelier/"><span class="e">🧴</span>뷰티 아틀리에</a>
+    <a class="on" href="./"><span class="e">🔤</span>폰트 아틀리에</a>
+  </nav>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="brand">
+        <div class="logo">🟧</div>
+        <div>
+          <div class="t1">폰트 아틀리에</div>
+          <div class="t2">로컬 폰트 전광판·테마 프리뷰 스튜디오</div>
+        </div>
+      </div>
+      <div class="acts">
+        <button id="fontPill" class="pill-status empty" type="button" title="내 폰트 서랍 열기">
+          <span class="dot"></span>
+          <span id="fontPillName">폰트 불러오기 필요</span>
+        </button>
+        <button id="themeToggle" class="iconbtn" type="button" title="라이트/다크 전환">🌓</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="studio">🚇 전광판·테마 스튜디오</button>
+      <button class="tab" data-tab="glyphs">🔤 자모·깨짐 검수</button>
+      <button class="tab" data-tab="vault">📦 내 폰트 서랍</button>
+      <button class="tab" data-tab="review">📝 체험단·가이드 메모</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- TAB 1: STUDIO -->
+  <section id="tab-studio" class="panel on">
+    <div class="grid-2">
+      <!-- Left controls -->
+      <div>
+        <div class="card">
+          <div class="sec-h">
+            <h2>문구 입력</h2>
+            <span class="sub">LIVE PREVIEW</span>
+          </div>
+          <div class="field">
+            <textarea id="txtInput" class="ta" placeholder="전광판에 띄울 문구를 입력하세요">이번 역은 강남, 강남역입니다
+2호선 성수행 열차 곧 도착</textarea>
+          </div>
+          <div class="field">
+            <div class="label">빠른 문구 프리셋</div>
+            <div class="chips" id="sampleChips">
+              <button class="chip" data-txt="이번 역은 강남, 강남역입니다&#10;2호선 성수행 열차 곧 도착">🚇 지하철</button>
+              <button class="chip" data-txt="740번 버스  잠시 후 도착&#10;강남역 · 양재역 방면">🚌 버스 BIT</button>
+              <button class="chip" data-txt="HOME 4  :  3  AWAY&#10;9회말 2아웃 역전 만루 찬스!">🏟️ 야구장</button>
+              <button class="chip" data-txt="OPEN 24H · COFFEE &amp; BAKERY&#10;오늘의 원두 에티오피아 예가체프">🏪 네온사인</button>
+              <button class="chip" data-txt="PLAYER 1 READY&#10;HIGH SCORE  99,400 PTS">🕹️ 아케이드</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-h">
+            <h2>LED · 타이포 설정</h2>
+            <span class="sub">16의 배수 권장</span>
+          </div>
+          <div class="field">
+            <div class="label"><span>글자 크기</span><span class="val" id="sizeVal">32px (16×2)</span></div>
+            <div class="chips" style="margin-bottom:8px" id="sizePresets">
+              <button class="chip mult" data-size="16">16px</button>
+              <button class="chip mult on" data-size="32">32px</button>
+              <button class="chip mult" data-size="48">48px</button>
+              <button class="chip mult" data-size="64">64px</button>
+              <button class="chip mult" data-size="96">96px</button>
+            </div>
+            <input id="sizeRange" class="range" type="range" min="12" max="112" step="1" value="32">
+          </div>
+
+          <div class="field">
+            <div class="label"><span>행간</span><span class="val" id="lhVal">130%</span></div>
+            <input id="lhRange" class="range" type="range" min="100" max="180" step="5" value="130">
+          </div>
+
+          <div class="field">
+            <div class="label"><span>자간</span><span class="val" id="lsVal">0.00em</span></div>
+            <input id="lsRange" class="range" type="range" min="-5" max="20" step="1" value="0">
+          </div>
+
+          <div class="field">
+            <div class="label"><span>LED 발광(Glow)</span><span class="val" id="glowVal">10px</span></div>
+            <input id="glowRange" class="range" type="range" min="0" max="26" step="1" value="10">
+          </div>
+
+          <div class="field">
+            <div class="label">LED 색상</div>
+            <div class="colors" id="colorBtns">
+              <button class="cbtn on" data-color="#FF9D2E" style="background:#FF9D2E" title="주황"></button>
+              <button class="cbtn" data-color="#38F27A" style="background:#38F27A" title="초록"></button>
+              <button class="cbtn" data-color="#FF4D4D" style="background:#FF4D4D" title="빨강"></button>
+              <button class="cbtn" data-color="#5CC8FF" style="background:#5CC8FF" title="하늘"></button>
+              <button class="cbtn" data-color="#FFE14D" style="background:#FFE14D" title="노랑"></button>
+              <button class="cbtn" data-color="#F8FAFC" style="background:#F8FAFC" title="백색"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label">표시 옵션</div>
+            <div class="toggles">
+              <button id="tglGrid" class="tgl on" type="button">▦ 도트 격자</button>
+              <button id="tglBold" class="tgl" type="button">𝐁 가짜 굵게 비교</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right stage -->
+      <div class="stage-wrap">
+        <div class="card" style="padding:12px 14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div class="theme-tabs" id="themeTabs">
+              <button class="chip on" data-theme="subway">🚇 지하철 전광판</button>
+              <button class="chip" data-theme="bus">🚌 버스 BIT</button>
+              <button class="chip" data-theme="stadium">🏟️ 스코어보드</button>
+              <button class="chip" data-theme="neon">🏪 네온사인</button>
+              <button class="chip" data-theme="poster">📰 포스터 목업</button>
+              <button class="chip" data-theme="arcade">🕹️ 아케이드</button>
+            </div>
+            <button id="btnExportPng" class="btn pri sm" type="button">📸 PNG 저장</button>
+          </div>
+        </div>
+
+        <div id="stageContainer"></div>
+
+        <div class="card" style="padding:12px 14px;font-size:12.5px;color:var(--text-2)">
+          <strong style="color:var(--text)">💡 체험단 꿀팁</strong> · 아직 폰트를 안 넣었다면 상단
+          <button type="button" id="quickOpenVault" style="color:var(--accent);font-weight:750;text-decoration:underline">내 폰트 서랍</button>
+          에서 <code style="font-family:var(--mono)">LeaforyLED-Trial_v1.1.otf</code> 파일을 끌어다 놓아 보세요. 파일은 내 브라우저에만 저장되며 외부 서버로 전송되지 않아요.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: GLYPHS -->
+  <section id="tab-glyphs" class="panel">
+    <div class="card">
+      <div class="sec-h">
+        <h2>자모 · 깨짐 · 미지원 글자 검수</h2>
+        <span class="sub">2,350자 vs 희귀 한글</span>
+      </div>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">
+        체험판은 <strong>자주 쓰는 한글 2,350자 + 영문·숫자·기본 기호</strong>를 지원합니다. 아래 글자 중 다른 폰트(시스템 고딕)로 풀리거나 네모(□)로 나오는 글자가 있는지 한눈에 확인할 수 있어요.
+      </p>
+      <div class="field">
+        <div class="label">직접 글자 테스트</div>
+        <input id="glyphCustom" class="inp" value="이번 역은 강남 · 뚫밟읊 · 뷁햏똠쨉 · 0123456789 · LEAFORY ★♥→₩℃">
+      </div>
+      <div class="glyph-stage" id="glyphPreview" style="font-size:32px;margin-bottom:14px"></div>
+
+      <div class="label">겹받침 · 실사용 문장 샘플</div>
+      <div class="glyph-stage" style="font-size:24px;color:#38F27A;margin-bottom:14px" id="glyphSample1">
+        닭·삶·맑다·넓다·읊다·앉다·많다·뚫리다·밟히다<br>
+        가나다라마바사아자차카타파하 · 12월 15일 12:00 오픈!
+      </div>
+
+      <div class="label">비표준/희귀 한글 (체험판 2,350자 범위 밖 확인용)</div>
+      <div class="glyph-stage" style="padding:12px">
+        <div class="glyph-grid" id="rareGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: VAULT -->
+  <section id="tab-vault" class="panel">
+    <div class="card">
+      <div class="sec-h">
+        <h2>내 폰트 서랍 (브라우저 로컬 저장)</h2>
+        <span class="sub">IndexedDB · 재배포 없음</span>
+      </div>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">
+        라이선스상 재배포가 금지된 체험판 폰트(.otf / .ttf / .woff2)도 <strong>내 기기 브라우저 안(IndexedDB)</strong>에만 안전하게 담아 두고 언제든 다시 테스트할 수 있어요.
+      </p>
+
+      <div id="dropzone" class="dropzone">
+        <div style="font-size:28px;margin-bottom:6px">📂</div>
+        <div style="font-weight:800;font-size:14px;margin-bottom:4px">여기로 .otf / .ttf / .woff2 파일을 끌어다 놓거나 눌러서 선택</div>
+        <div style="font-size:12px;color:var(--muted)">예: LeaforyLED-Trial_v1.1.otf (여러 개 저장 가능)</div>
+        <input id="fontFileInput" type="file" accept=".otf,.ttf,.woff,.woff2" multiple hidden>
+      </div>
+
+      <div class="font-list" id="fontList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: REVIEW -->
+  <section id="tab-review" class="panel">
+    <div class="card">
+      <div class="sec-h">
+        <h2>Leafory 전광판체 체험단 가이드 요약</h2>
+        <span class="sub">12.15 12:00 오픈 · 12.18 마감</span>
+      </div>
+      <ul style="font-size:13.5px;color:var(--text-2);padding-left:18px;display:grid;gap:6px">
+        <li><strong>크기</strong>: 16 · 32 · 48 · 64px처럼 <strong>16의 배수</strong>로 맞추면 도트가 가장 또렷함</li>
+        <li><strong>스타일</strong>: <strong>굵게(Bold)는 끄기</strong> (가짜 굵게 켜면 점이 뭉개짐)</li>
+        <li><strong>간격/색</strong>: 행간 120~140%, 자간 0, 검정 바탕에 주황·초록·빨강 권장</li>
+        <li><strong>후기 조건</strong>: 12.15 12:00 오픈 후 1,000원 이상 후원 → 12.18(금)까지 작업물 이미지 + 좋았던 점·아쉬운 점 남기기</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="sec-h">
+        <h2>내 후기 메모장</h2>
+        <button id="btnCopyMemo" class="btn sm" type="button">📋 메모 복사</button>
+      </div>
+      <div class="field">
+        <div class="label">👍 좋았던 점</div>
+        <textarea id="memoGood" class="ta" placeholder="예: 32px, 48px에서 도트가 칼같이 떨어지고, 지하철 전광판 테마에 올리니 실제 안내판 느낌 그대로 살아난다."></textarea>
+      </div>
+      <div class="field">
+        <div class="label">🔧 아쉬웠던 점 / 건의</div>
+        <textarea id="memoWish" class="ta" placeholder="예: 체험판 2,350자라 신조어 일부는 빠지지만 정식판 11,172자 기대됨."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <nav class="fnav" aria-label="패밀리 사이트">
+      <span>FAMILY</span>
+      <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/buildit-hub/">빌드잇 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/cut-atelier/">컷 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/ai-atelier/">AI 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/beauty-atelier/">뷰티 아틀리에</a>
+    </nav>
+    <div style="margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em">FONT ATELIER · v1.0 · LOCAL-ONLY FONT VAULT</div>
+  </footer>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  const state = {
+    text: localStorage.getItem('fa.text') || '이번 역은 강남, 강남역입니다\n2호선 성수행 열차 곧 도착',
+    theme: localStorage.getItem('fa.stageTheme') || 'subway',
+    size: Number(localStorage.getItem('fa.size') || 32),
+    lh: Number(localStorage.getItem('fa.lh') || 130),
+    ls: Number(localStorage.getItem('fa.ls') || 0),
+    glow: Number(localStorage.getItem('fa.glow') || 10),
+    color: localStorage.getItem('fa.color') || '#FF9D2E',
+    grid: localStorage.getItem('fa.grid') !== '0',
+    bold: localStorage.getItem('fa.bold') === '1',
+    activeFontId: localStorage.getItem('fa.activeFont') || 'system',
+    fonts: []
+  };
+
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(()=>el.classList.remove('on'), 2100);
+  }
+
+  // Theme light/dark
+  $('#themeToggle').addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('fa.theme', cur);
+  });
+
+  // Tabs
+  function switchTab(name){
+    $$('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===name));
+    $$('.panel').forEach(p=>p.classList.toggle('on', p.id==='tab-'+name));
+  }
+  $$('.tab').forEach(b=>b.addEventListener('click', ()=>switchTab(b.dataset.tab)));
+  $('#fontPill').addEventListener('click', ()=>switchTab('vault'));
+  $('#quickOpenVault').addEventListener('click', ()=>switchTab('vault'));
+
+  // IndexedDB for local font files
+  const DB_NAME = 'FontAtelierDB', STORE = 'fonts';
+  function openDB(){
+    return new Promise((res, rej)=>{
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, {keyPath:'id'});
+      };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function dbAll(){
+    const db = await openDB();
+    return new Promise((res, rej)=>{
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).getAll();
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function dbPut(item){
+    const db = await openDB();
+    return new Promise((res, rej)=>{
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(item);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function dbDel(id){
+    const db = await openDB();
+    return new Promise((res, rej)=>{
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+
+  const loadedFaces = new Map();
+  async function ensureFontFace(item){
+    if(loadedFaces.has(item.id)) return loadedFaces.get(item.id);
+    const family = 'FA_' + item.id.replace(/[^a-zA-Z0-9_]/g,'_');
+    const face = new FontFace(family, item.buf);
+    await face.load();
+    document.fonts.add(face);
+    loadedFaces.set(item.id, family);
+    return family;
+  }
+
+  async function applyActiveFont(){
+    const pill = $('#fontPill');
+    const pillName = $('#fontPillName');
+    if(state.activeFontId === 'system'){
+      document.documentElement.style.setProperty('--preview-font', 'var(--sans)');
+      pill.classList.add('empty');
+      pillName.textContent = state.fonts.length ? '시스템 기본 (서랍에서 선택)' : '폰트 불러오기 필요';
+      return;
+    }
+    const found = state.fonts.find(f=>f.id===state.activeFontId);
+    if(!found){
+      state.activeFontId = 'system';
+      localStorage.setItem('fa.activeFont', 'system');
+      return applyActiveFont();
+    }
+    try{
+      const fam = await ensureFontFace(found);
+      document.documentElement.style.setProperty('--preview-font', `"${fam}", var(--sans)`);
+      pill.classList.remove('empty');
+      pillName.textContent = found.name;
+    }catch(e){
+      toast('폰트 로드 실패: ' + e.message);
+    }
+  }
+
+  function renderFontList(){
+    const list = $('#fontList');
+    const sysOn = state.activeFontId === 'system';
+    let html = `<div class="font-item ${sysOn?'on':''}">
+      <div><div class="fn">시스템 기본 고딕</div><div class="fm">기본 내장 비교용</div></div>
+      <button class="btn sm" data-use="system">${sysOn?'사용 중':'선택'}</button>
+    </div>`;
+    for(const f of state.fonts){
+      const on = state.activeFontId === f.id;
+      const kb = Math.round((f.size||0)/1024);
+      html += `<div class="font-item ${on?'on':''}">
+        <div><div class="fn">${esc(f.name)}</div><div class="fm">${esc(f.ext)} · ${kb} KB · 브라우저 로컬 저장</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm ${on?'pri':''}" data-use="${esc(f.id)}">${on?'사용 중':'적용'}</button>
+          <button class="btn sm" data-del="${esc(f.id)}" title="삭제">🗑</button>
+        </div>
+      </div>`;
+    }
+    list.innerHTML = html;
+    list.querySelectorAll('[data-use]').forEach(b=>b.addEventListener('click', async ()=>{
+      state.activeFontId = b.dataset.use;
+      localStorage.setItem('fa.activeFont', state.activeFontId);
+      await applyActiveFont();
+      renderFontList();
+      renderStage();
+    }));
+    list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', async ()=>{
+      await dbDel(b.dataset.del);
+      state.fonts = state.fonts.filter(x=>x.id!==b.dataset.del);
+      if(state.activeFontId===b.dataset.del) state.activeFontId = state.fonts[0]?.id || 'system';
+      await applyActiveFont();
+      renderFontList();
+      renderStage();
+      toast('폰트를 서랍에서 지웠어요');
+    }));
+  }
+
+  async function handleFiles(files){
+    for(const file of files){
+      const ext = (file.name.split('.').pop()||'').toLowerCase();
+      if(!['otf','ttf','woff','woff2'].includes(ext)){
+        toast('지원 형식: .otf, .ttf, .woff, .woff2');
+        continue;
+      }
+      const buf = await file.arrayBuffer();
+      const id = 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+      const item = { id, name: file.name.replace(/\.(otf|ttf|woff2?)$/i,''), ext: ext.toUpperCase(), size: file.size, buf };
+      await dbPut(item);
+      state.fonts.unshift(item);
+      state.activeFontId = id;
+      localStorage.setItem('fa.activeFont', id);
+    }
+    await applyActiveFont();
+    renderFontList();
+    renderStage();
+    toast('폰트를 브라우저 서랍에 저장하고 바로 적용했어요!');
+  }
+
+  const dz = $('#dropzone'), finp = $('#fontFileInput');
+  dz.addEventListener('click', ()=>finp.click());
+  finp.addEventListener('change', e=>{ if(e.target.files.length) handleFiles(e.target.files); finp.value=''; });
+  dz.addEventListener('dragover', e=>{ e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragleave', ()=>dz.classList.remove('drag'));
+  dz.addEventListener('drop', e=>{ e.preventDefault(); dz.classList.remove('drag'); if(e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function ledStyle(){
+    const g = state.glow;
+    const shadow = g > 0 ? `0 0 ${g}px ${state.color}99, 0 0 ${Math.round(g*2.1)}px ${state.color}44` : 'none';
+    const ls = (state.ls / 100).toFixed(2) + 'em';
+    return `font-size:${state.size}px;line-height:${state.lh/100};letter-spacing:${ls};color:${state.color};text-shadow:${shadow};font-weight:${state.bold?700:400};`;
+  }
+
+  function renderStage(){
+    const box = $('#stageContainer');
+    const gridCls = state.grid ? 'has-grid' : '';
+    const st = ledStyle();
+    const txt = esc(state.text || '문구를 입력해 보세요');
+    let inner = '';
+    if(state.theme === 'subway'){
+      inner = `<div class="stage th-subway ${gridCls}">
+        <div class="sb-head">
+          <span class="line-badge">2호선</span>
+          <span>행선지 안내 · DESTINATION LED</span>
+          <span style="font-family:var(--mono)">14:28</span>
+        </div>
+        <div class="led-box"><div class="led-text" style="${st}">${txt}</div></div>
+        <div class="sb-foot"><span>이번역: 강남</span><span>다음역: 역삼 ▶</span></div>
+      </div>`;
+    } else if(state.theme === 'bus'){
+      inner = `<div class="stage th-bus ${gridCls}">
+        <div class="bus-top">
+          <span><span class="bus-no">740</span> &nbsp;정류장 도착안내 BIT</span>
+          <span style="font-family:var(--mono)">실시간</span>
+        </div>
+        <div class="led-box">
+          <div class="led-text" style="${st}">${txt}</div>
+          <div class="bus-sub">● 저상버스 · 여유 · 2정거장 전</div>
+        </div>
+      </div>`;
+    } else if(state.theme === 'stadium'){
+      inner = `<div class="stage th-stadium ${gridCls}">
+        <div class="std-top">
+          <span>MAIN SCOREBOARD</span>
+          <div class="score"><span>HOME 4</span><span>:</span><span>3 AWAY</span></div>
+          <span>TOP 9TH</span>
+        </div>
+        <div class="led-box"><div class="led-text" style="${st}">${txt}</div></div>
+      </div>`;
+    } else if(state.theme === 'neon'){
+      inner = `<div class="stage th-neon ${gridCls}">
+        <div class="led-box">
+          <div class="neon-tag">WINDOW LED SIGN</div>
+          <div class="led-text" style="${st}">${txt}</div>
+        </div>
+      </div>`;
+    } else if(state.theme === 'poster'){
+      inner = `<div class="stage th-poster ${gridCls}">
+        <div class="led-box">
+          <div class="p-meta"><span>FONT ATELIER SPECIMEN</span><span>${state.size}PX · LED</span></div>
+          <div class="led-text" style="${st}">${txt}</div>
+          <div class="p-meta"><span>DESIGN PREVIEW</span><span>SEOUL / ULSAN</span></div>
+        </div>
+      </div>`;
+    } else {
+      inner = `<div class="stage th-arcade ${gridCls}">
+        <div class="arc-top"><span>1UP 009400</span><span>HI-SCORE 999900</span><span>CREDIT 02</span></div>
+        <div class="led-box"><div class="led-text" style="${st}">${txt}</div></div>
+      </div>`;
+    }
+    box.innerHTML = inner;
+  }
+
+  function syncControls(){
+    $('#txtInput').value = state.text;
+    $('#sizeRange').value = state.size;
+    const mult = state.size % 16 === 0 ? ` (16×${state.size/16})` : '';
+    $('#sizeVal').textContent = state.size + 'px' + mult;
+    $$('#sizePresets .chip').forEach(c=>c.classList.toggle('on', Number(c.dataset.size)===state.size));
+    $('#lhRange').value = state.lh;
+    $('#lhVal').textContent = state.lh + '%';
+    $('#lsRange').value = state.ls;
+    $('#lsVal').textContent = (state.ls/100).toFixed(2) + 'em';
+    $('#glowRange').value = state.glow;
+    $('#glowVal').textContent = state.glow + 'px';
+    $$('#colorBtns .cbtn').forEach(b=>b.classList.toggle('on', b.dataset.color===state.color));
+    $$('#themeTabs .chip').forEach(b=>b.classList.toggle('on', b.dataset.theme===state.theme));
+    $('#tglGrid').classList.toggle('on', state.grid);
+    $('#tglBold').classList.toggle('on', state.bold);
+  }
+
+  // Bindings
+  $('#txtInput').addEventListener('input', e=>{
+    state.text = e.target.value; localStorage.setItem('fa.text', state.text); renderStage();
+  });
+  $$('#sampleChips .chip').forEach(b=>b.addEventListener('click', ()=>{
+    state.text = b.dataset.txt; localStorage.setItem('fa.text', state.text); syncControls(); renderStage();
+  }));
+  $$('#sizePresets .chip').forEach(b=>b.addEventListener('click', ()=>{
+    state.size = Number(b.dataset.size); localStorage.setItem('fa.size', state.size); syncControls(); renderStage();
+  }));
+  $('#sizeRange').addEventListener('input', e=>{
+    state.size = Number(e.target.value); localStorage.setItem('fa.size', state.size); syncControls(); renderStage();
+  });
+  $('#lhRange').addEventListener('input', e=>{
+    state.lh = Number(e.target.value); localStorage.setItem('fa.lh', state.lh); syncControls(); renderStage();
+  });
+  $('#lsRange').addEventListener('input', e=>{
+    state.ls = Number(e.target.value); localStorage.setItem('fa.ls', state.ls); syncControls(); renderStage();
+  });
+  $('#glowRange').addEventListener('input', e=>{
+    state.glow = Number(e.target.value); localStorage.setItem('fa.glow', state.glow); syncControls(); renderStage();
+  });
+  $$('#colorBtns .cbtn').forEach(b=>b.addEventListener('click', ()=>{
+    state.color = b.dataset.color; localStorage.setItem('fa.color', state.color); syncControls(); renderStage();
+  }));
+  $$('#themeTabs .chip').forEach(b=>b.addEventListener('click', ()=>{
+    state.theme = b.dataset.theme; localStorage.setItem('fa.stageTheme', state.theme); syncControls(); renderStage();
+  }));
+  $('#tglGrid').addEventListener('click', ()=>{
+    state.grid = !state.grid; localStorage.setItem('fa.grid', state.grid?'1':'0'); syncControls(); renderStage();
+  });
+  $('#tglBold').addEventListener('click', ()=>{
+    state.bold = !state.bold; localStorage.setItem('fa.bold', state.bold?'1':'0'); syncControls(); renderStage();
+  });
+
+  // PNG Export using Canvas
+  $('#btnExportPng').addEventListener('click', ()=>{
+    const W = 1200, H = 640;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+
+    ctx.fillStyle = '#07090D';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#2A3242';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, W-10, H-10);
+
+    // Header bar
+    ctx.fillStyle = '#181E27';
+    ctx.fillRect(10, 10, W-20, 64);
+    ctx.fillStyle = state.theme === 'subway' ? '#00A84D' : state.color;
+    ctx.font = '700 22px Pretendard, sans-serif';
+    const labelMap = {subway:'2호선 행선지 전광판', bus:'740번 정류장 BIT', stadium:'MAIN SCOREBOARD', neon:'LED WINDOW SIGN', poster:'FONT ATELIER SPECIMEN', arcade:'ARCADE CRT'};
+    ctx.fillText(labelMap[state.theme] || 'FONT ATELIER', 36, 50);
+
+    // Text
+    const fam = loadedFaces.get(state.activeFontId) ? `"${loadedFaces.get(state.activeFontId)}", sans-serif` : 'Pretendard, sans-serif';
+    const px = Math.round(state.size * 1.45);
+    ctx.font = `${state.bold?'700':'400'} ${px}px ${fam}`;
+    ctx.fillStyle = state.color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if(state.glow > 0){
+      ctx.shadowColor = state.color;
+      ctx.shadowBlur = state.glow * 1.6;
+    }
+    const lines = (state.text || '').split('\n');
+    const step = px * (state.lh / 100);
+    const startY = (H + 64)/2 - ((lines.length - 1) * step)/2;
+    lines.forEach((ln, i)=>ctx.fillText(ln, W/2, startY + i * step));
+
+    // Dot grid overlay
+    if(state.grid){
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(0,0,0,0.34)';
+      for(let y=74; y<H-10; y+=6){
+        for(let x=10; x<W-10; x+=6){
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+    }
+
+    const a = document.createElement('a');
+    a.download = `font-atelier-${state.theme}-${Date.now()}.png`;
+    a.href = cv.toDataURL('image/png');
+    a.click();
+    toast('고화질 PNG 이미지를 저장했어요!');
+  });
+
+  // Glyphs tab
+  function renderGlyphs(){
+    $('#glyphPreview').textContent = $('#glyphCustom').value;
+    const rares = '뷁햏똠쨉킼쓔찓갊꿻쀍귝꽓뗗뽍쁑쒸쮜휗힣갉곬굻';
+    $('#rareGrid').innerHTML = rares.split('').map(ch=>`<div class="gcell">${ch}</div>`).join('');
+  }
+  $('#glyphCustom').addEventListener('input', renderGlyphs);
+
+  // Review memos
+  $('#memoGood').value = localStorage.getItem('fa.memoGood') || '';
+  $('#memoWish').value = localStorage.getItem('fa.memoWish') || '';
+  $('#memoGood').addEventListener('input', e=>localStorage.setItem('fa.memoGood', e.target.value));
+  $('#memoWish').addEventListener('input', e=>localStorage.setItem('fa.memoWish', e.target.value));
+  $('#btnCopyMemo').addEventListener('click', ()=>{
+    const txt = `[좋았던 점]\n${$('#memoGood').value}\n\n[아쉬운 점]\n${$('#memoWish').value}`;
+    navigator.clipboard.writeText(txt).then(()=>toast('메모를 복사했어요!'));
+  });
+
+  // Init
+  (async function init(){
+    syncControls();
+    renderStage();
+    renderGlyphs();
+    try{
+      state.fonts = await dbAll();
+      await applyActiveFont();
+      renderFontList();
+      renderStage();
+    }catch(e){}
+  })();
+})();
+</script>
+</body>
+</html>
